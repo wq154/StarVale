@@ -276,7 +276,7 @@ describe('lockedSecrets utilities', () => {
           ],
         },
       },
-      'MaaPetit',
+      'StarVale',
       [
         {
           scope: { kind: 'externalNotification', channelId: '', index: 0 },
@@ -302,7 +302,7 @@ describe('lockedSecrets utilities', () => {
           ],
         },
       } as unknown as Parameters<typeof loadExternalNotificationSettings>[0],
-      'MaaPetit',
+      'StarVale',
       [
         {
           scope: { kind: 'externalNotification', channelId: '', index: 1 },

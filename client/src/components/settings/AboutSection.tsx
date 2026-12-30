@@ -61,7 +61,7 @@ export function AboutSection() {
 
   const projectName =
     resolveI18nText(projectInterface?.label, translations) || projectInterface?.name || 'MXU';
-  const officialRepositoryUrl = 'https://github.com/architect9331/MaaPetit';
+  const officialRepositoryUrl = 'https://github.com/wq154/StarVale';
   const repositoryUrl = projectInterface?.github || officialRepositoryUrl;
   const docsCenterUrl = buildDocsUrl('', language);
   //   const version = projectInterface?.version || '0.1.0';

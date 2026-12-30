@@ -1,19 +1,19 @@
 {
-  "MaaPetit_ReturnMain": {
+  "StarVale_ReturnMain": {
     "action": "Custom",
-    "custom_action": "maapetit.game_key",
+    "custom_action": "starvale.game_key",
     "custom_action_param": {"key": 27}
   },
-  "MaaPetit_StartGame_Enter": {
+  "StarVale_StartGame_Enter": {
     "action": "Custom",
-    "custom_action": "maapetit.click_recognized"
+    "custom_action": "starvale.click_recognized"
   },
-  "MaaPetit_StartGame_UpdateConfirm": {
+  "StarVale_StartGame_UpdateConfirm": {
     "action": "Custom",
-    "custom_action": "maapetit.click_recognized"
+    "custom_action": "starvale.click_recognized"
   },
-  "MaaPetit_StartGame_Login": {
+  "StarVale_StartGame_Login": {
     "action": "Custom",
-    "custom_action": "maapetit.click_recognized"
+    "custom_action": "starvale.click_recognized"
   }
 }

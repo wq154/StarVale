@@ -1,0 +1,1 @@
+"""StarVale custom recognition modules."""

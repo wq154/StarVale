@@ -7,9 +7,9 @@ vi.mock('../src/utils/paths', () => ({ isTauri: () => true }));
 
 function seed() {
   const values = new Map([
-    ['maapetit.aggregator.clientToken', '"legacy-client"'],
-    ['maapetit.aggregator.owners.wanted_items', JSON.stringify({ windowKey: '', tokens: { a: 'legacy-owner' } })],
-    ['maapetit.aggregator.liked-items.legacy-client', '["wanted:a"]'],
+    ['starvale.aggregator.clientToken', '"legacy-client"'],
+    ['starvale.aggregator.owners.wanted_items', JSON.stringify({ windowKey: '', tokens: { a: 'legacy-owner' } })],
+    ['starvale.aggregator.liked-items.legacy-client', '["wanted:a"]'],
   ]);
   vi.stubGlobal('localStorage', {
     getItem: (key: string) => values.get(key) ?? null,
@@ -34,7 +34,7 @@ it('keeps the original until verified and coalesces concurrent retries', async (
   expect(getAggregatorClientToken()).toBe('');
   await Promise.all([preparePublicationStore(), preparePublicationStore()]);
   expect(host).toHaveBeenCalledTimes(2);
-  expect([...values]).toEqual([['maapetit.aggregator.liked-items.' + reply.clientToken, '["wanted:a"]']]);
+  expect([...values]).toEqual([['starvale.aggregator.liked-items.' + reply.clientToken, '["wanted:a"]']]);
   expect(getAggregatorOwnerTokens('wanted_items')).toEqual({ a: 'b'.repeat(32) });
 });
 

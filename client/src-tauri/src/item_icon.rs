@@ -1,5 +1,5 @@
 //! Serve manifest-backed item images without starting the optional web server.
-use maapetit_aggregator::AggregatorState;
+use starvale_aggregator::AggregatorState;
 use std::sync::Arc;
 use tauri::http::StatusCode;
 use tauri::{http, Manager, UriSchemeContext, UriSchemeResponder, Wry};

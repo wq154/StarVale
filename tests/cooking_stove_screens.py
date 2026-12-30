@@ -12,10 +12,10 @@ from typing import NamedTuple
 import cv2
 import numpy as np
 
-from maapetit.agent.cooking_vision import SLOT_SWATCH_NORMAL_BGR, CookingVision
-from maapetit.agent.next.l1.runtime_adapter import RuntimeOps
-from maapetit.agent.next.l2 import CookingStoveVision
-from maapetit.agent.next.l3 import StoveMacros, StoveTimings
+from starvale.agent.cooking_vision import SLOT_SWATCH_NORMAL_BGR, CookingVision
+from starvale.agent.next.l1.runtime_adapter import RuntimeOps
+from starvale.agent.next.l2 import CookingStoveVision
+from starvale.agent.next.l3 import StoveMacros, StoveTimings
 
 ROOT = Path(__file__).resolve().parents[1]
 

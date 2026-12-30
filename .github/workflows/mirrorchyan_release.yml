@@ -14,21 +14,21 @@ permissions:
 
 jobs:
   mirrorchyan:
-    if: ${{ github.repository_owner == 'architect9331' }}
+    if: ${{ github.repository_owner == 'wq154' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: MirrorChyan/uploading-action@v1
         with:
           filetype: latest-release
-          filename: MaaPetit-v*-win-x86_64.zip
-          mirrorchyan_rid: MaaPetit
+          filename: StarVale-v*-win-x86_64.zip
+          mirrorchyan_rid: StarVale
           tag: ${{ inputs.tag }}
 
           os: win
           arch: x64
 
-          owner: architect9331
-          repo: MaaPetit
+          owner: wq154
+          repo: StarVale
           github_token: ${{ secrets.GITHUB_TOKEN }}
           upload_token: ${{ secrets.MirrorChyanUploadToken }}

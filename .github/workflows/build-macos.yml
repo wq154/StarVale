@@ -141,7 +141,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v7
         with:
-          name: MaaPetit-macOS-ARM64
+          name: StarVale-macOS-ARM64
           path: artifacts
       - name: Upload macOS packages to GitHub Release
         id: upload
@@ -154,20 +154,20 @@ jobs:
           ls -lh artifacts/
           if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$RELEASE_TAG" \
-              artifacts/MaaPetit-*-macos-aarch64.dmg \
-              artifacts/MaaPetit-*-macos-aarch64.zip \
-              artifacts/MaaPetit-*-macos-aarch64-SHA256SUMS.txt \
+              artifacts/StarVale-*-macos-aarch64.dmg \
+              artifacts/StarVale-*-macos-aarch64.zip \
+              artifacts/StarVale-*-macos-aarch64-SHA256SUMS.txt \
               --repo "$GITHUB_REPOSITORY" --clobber
             echo "existing_release_updated=true" >> "$GITHUB_OUTPUT"
           elif [ "$CREATE_RELEASE" = "true" ]; then
             gh release create "$RELEASE_TAG" \
-              artifacts/MaaPetit-*-macos-aarch64.dmg \
-              artifacts/MaaPetit-*-macos-aarch64.zip \
-              artifacts/MaaPetit-*-macos-aarch64-SHA256SUMS.txt \
+              artifacts/StarVale-*-macos-aarch64.dmg \
+              artifacts/StarVale-*-macos-aarch64.zip \
+              artifacts/StarVale-*-macos-aarch64-SHA256SUMS.txt \
               --repo "$GITHUB_REPOSITORY" \
               --target "$TARGET_REF" \
               --prerelease \
-              --title "MaaPetit $RELEASE_TAG (macOS ARM64 Preview)" \
+              --title "StarVale $RELEASE_TAG (macOS ARM64 Preview)" \
               --notes "Apple Silicon macOS 原生运行包（DMG / ZIP）。"
           else
             echo "::error::Release $RELEASE_TAG does not exist yet. Wait for Build Windows x64 to publish it, or set create_release=true."
@@ -201,7 +201,7 @@ jobs:
           RELEASE_TAG: ${{ inputs.release_tag }}
         run: python3 scripts/publish_release.py refresh-notes --tag "$RELEASE_TAG" --best-effort
       - name: Sync updated release notes to MirrorChyan
-        if: steps.refresh.outputs.refreshed == 'true' && github.repository_owner == 'architect9331'
+        if: steps.refresh.outputs.refreshed == 'true' && github.repository_owner == 'wq154'
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ inputs.release_tag }}

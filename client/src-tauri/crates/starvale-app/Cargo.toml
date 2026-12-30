@@ -1,0 +1,29 @@
+[package]
+name = "starvale-app"
+version.workspace = true
+edition = "2021"
+publish = false
+
+[dependencies]
+starvale-game-time.workspace = true
+starvale-account.workspace = true
+starvale-config.workspace = true
+starvale-core.workspace = true
+starvale-maa.workspace = true
+starvale-platform.workspace = true
+starvale-notification.workspace = true
+starvale-storage.workspace = true
+chrono.workspace = true
+log.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+futures-util.workspace = true
+tokio-tungstenite = { version = "0.24", features = ["native-tls"] }
+sys-locale = "0.3"
+tokio = { workspace = true, features = ["rt", "time", "macros", "sync"] }
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+tempfile = "3"
+axum.workspace = true
+tokio = { workspace = true, features = ["test-util"] }

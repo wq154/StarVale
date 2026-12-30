@@ -1,0 +1,29 @@
+[package]
+name = "starvale-daemon"
+version.workspace = true
+description = "Tauri-free headless daemon binary for StarVale"
+authors = ["StarVale contributors"]
+edition = "2021"
+
+[[bin]]
+name = "starvaled"
+path = "src/main.rs"
+
+[dependencies]
+starvale-app.workspace = true
+starvale-aggregator.workspace = true
+starvale-config.workspace = true
+starvale-core.workspace = true
+starvale-maa.workspace = true
+starvale-platform.workspace = true
+starvale-storage.workspace = true
+starvale-telemetry.workspace = true
+starvale-web.workspace = true
+clap.workspace = true
+log.workspace = true
+chrono.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "signal", "sync", "time"] }
+
+[dev-dependencies]
+tempfile = "3"

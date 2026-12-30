@@ -3067,12 +3067,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "maapetit-account"
-version = "2.7.1-maapetit.36"
+name = "starvale-account"
+version = "2.7.1-starvale.36"
 dependencies = [
  "chrono",
  "log",
- "maapetit-storage",
+ "starvale-storage",
  "reqwest 0.12.28",
  "serde",
  "serde_json",
@@ -3080,15 +3080,15 @@ dependencies = [
 ]
 
 [[package]]
-name = "maapetit-aggregator"
-version = "2.7.1-maapetit.36"
+name = "starvale-aggregator"
+version = "2.7.1-starvale.36"
 dependencies = [
  "axum",
  "chrono",
  "flate2",
  "futures-util",
  "log",
- "maapetit-game-time",
+ "starvale-game-time",
  "regex",
  "reqwest 0.12.28",
  "serde",
@@ -3097,21 +3097,21 @@ dependencies = [
 ]
 
 [[package]]
-name = "maapetit-app"
-version = "2.7.1-maapetit.36"
+name = "starvale-app"
+version = "2.7.1-starvale.36"
 dependencies = [
  "axum",
  "chrono",
  "futures-util",
  "log",
- "maapetit-account",
- "maapetit-config",
- "maapetit-core",
- "maapetit-game-time",
- "maapetit-maa",
- "maapetit-notification",
- "maapetit-platform",
- "maapetit-storage",
+ "starvale-account",
+ "starvale-config",
+ "starvale-core",
+ "starvale-game-time",
+ "starvale-maa",
+ "starvale-notification",
+ "starvale-platform",
+ "starvale-storage",
  "serde",
  "serde_json",
  "sys-locale",
@@ -3122,16 +3122,16 @@ dependencies = [
 ]
 
 [[package]]
-name = "maapetit-assets"
-version = "2.7.1-maapetit.36"
+name = "starvale-assets"
+version = "2.7.1-starvale.36"
 dependencies = [
  "image",
  "sha2",
 ]
 
 [[package]]
-name = "maapetit-config"
-version = "2.7.1-maapetit.36"
+name = "starvale-config"
+version = "2.7.1-starvale.36"
 dependencies = [
  "aes-gcm",
  "base64 0.22.1",
@@ -3140,8 +3140,8 @@ dependencies = [
  "iana-time-zone",
  "indexmap 2.13.0",
  "log",
- "maapetit-credentials",
- "maapetit-storage",
+ "starvale-credentials",
+ "starvale-storage",
  "serde",
  "serde_json",
  "sha2",
@@ -3151,8 +3151,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "maapetit-core"
-version = "2.7.1-maapetit.36"
+name = "starvale-core"
+version = "2.7.1-starvale.36"
 dependencies = [
  "base64 0.22.1",
  "chrono",
@@ -3161,11 +3161,11 @@ dependencies = [
  "image",
  "libc",
  "log",
- "maapetit-config",
- "maapetit-maa",
- "maapetit-platform",
- "maapetit-storage",
- "maapetit-telemetry",
+ "starvale-config",
+ "starvale-maa",
+ "starvale-platform",
+ "starvale-storage",
+ "starvale-telemetry",
  "os_info",
  "regex",
  "ring",
@@ -3180,8 +3180,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "maapetit-credentials"
-version = "2.7.1-maapetit.36"
+name = "starvale-credentials"
+version = "2.7.1-starvale.36"
 dependencies = [
  "security-framework 3.5.1",
  "windows 0.61.3",
@@ -3189,36 +3189,36 @@ dependencies = [
 ]
 
 [[package]]
-name = "maapetit-daemon"
-version = "2.7.1-maapetit.36"
+name = "starvale-daemon"
+version = "2.7.1-starvale.36"
 dependencies = [
  "chrono",
  "clap",
  "log",
- "maapetit-aggregator",
- "maapetit-app",
- "maapetit-config",
- "maapetit-core",
- "maapetit-maa",
- "maapetit-platform",
- "maapetit-storage",
- "maapetit-telemetry",
- "maapetit-web",
+ "starvale-aggregator",
+ "starvale-app",
+ "starvale-config",
+ "starvale-core",
+ "starvale-maa",
+ "starvale-platform",
+ "starvale-storage",
+ "starvale-telemetry",
+ "starvale-web",
  "serde_json",
  "tempfile",
  "tokio",
 ]
 
 [[package]]
-name = "maapetit-game-time"
-version = "2.7.1-maapetit.36"
+name = "starvale-game-time"
+version = "2.7.1-starvale.36"
 dependencies = [
  "chrono",
 ]
 
 [[package]]
-name = "maapetit-hdr"
-version = "2.7.1-maapetit.36"
+name = "starvale-hdr"
+version = "2.7.1-starvale.36"
 dependencies = [
  "libloading 0.8.9",
  "log",
@@ -3229,19 +3229,19 @@ dependencies = [
 ]
 
 [[package]]
-name = "maapetit-island"
-version = "2.7.1-maapetit.36"
+name = "starvale-island"
+version = "2.7.1-starvale.36"
 dependencies = [
  "chrono",
- "maapetit-game-time",
+ "starvale-game-time",
  "serde",
  "serde_json",
  "windows 0.61.3",
 ]
 
 [[package]]
-name = "maapetit-maa"
-version = "2.7.1-maapetit.36"
+name = "starvale-maa"
+version = "2.7.1-starvale.36"
 dependencies = [
  "base64 0.22.1",
  "chrono",
@@ -3249,12 +3249,12 @@ dependencies = [
  "libloading 0.8.9",
  "log",
  "maa-framework",
- "maapetit-config",
- "maapetit-hdr",
- "maapetit-notification",
- "maapetit-platform",
- "maapetit-storage",
- "maapetit-telemetry",
+ "starvale-config",
+ "starvale-hdr",
+ "starvale-notification",
+ "starvale-platform",
+ "starvale-storage",
+ "starvale-telemetry",
  "notify-rust",
  "regex",
  "semver",
@@ -3271,17 +3271,17 @@ dependencies = [
 ]
 
 [[package]]
-name = "maapetit-notification"
-version = "2.7.1-maapetit.36"
+name = "starvale-notification"
+version = "2.7.1-starvale.36"
 dependencies = [
  "aes-gcm",
  "base64 0.22.1",
  "chrono",
  "getrandom 0.2.17",
  "log",
- "maapetit-config",
- "maapetit-credentials",
- "maapetit-storage",
+ "starvale-config",
+ "starvale-credentials",
+ "starvale-storage",
  "qrcode",
  "reqwest 0.12.28",
  "serde",
@@ -3292,36 +3292,36 @@ dependencies = [
 ]
 
 [[package]]
-name = "maapetit-platform"
-version = "2.7.1-maapetit.36"
+name = "starvale-platform"
+version = "2.7.1-starvale.36"
 dependencies = [
  "log",
  "winsafe",
 ]
 
 [[package]]
-name = "maapetit-routes"
-version = "2.7.1-maapetit.36"
+name = "starvale-routes"
+version = "2.7.1-starvale.36"
 dependencies = [
- "maapetit-storage",
+ "starvale-storage",
  "serde_json",
 ]
 
 [[package]]
-name = "maapetit-storage"
-version = "2.7.1-maapetit.36"
+name = "starvale-storage"
+version = "2.7.1-starvale.36"
 dependencies = [
  "serde_json",
 ]
 
 [[package]]
-name = "maapetit-telemetry"
-version = "2.7.1-maapetit.36"
+name = "starvale-telemetry"
+version = "2.7.1-starvale.36"
 dependencies = [
  "image",
  "log",
- "maapetit-config",
- "maapetit-storage",
+ "starvale-config",
+ "starvale-storage",
  "machine-uid",
  "reqwest 0.12.28",
  "reqwest 0.13.4",
@@ -3338,16 +3338,16 @@ dependencies = [
 ]
 
 [[package]]
-name = "maapetit-update"
-version = "2.7.1-maapetit.36"
+name = "starvale-update"
+version = "2.7.1-starvale.36"
 dependencies = [
  "bytes",
  "flate2",
  "futures-util",
  "log",
- "maapetit-config",
- "maapetit-platform",
- "maapetit-storage",
+ "starvale-config",
+ "starvale-platform",
+ "starvale-storage",
  "reqwest 0.12.28",
  "semver",
  "serde",
@@ -3362,24 +3362,24 @@ dependencies = [
 ]
 
 [[package]]
-name = "maapetit-web"
-version = "2.7.1-maapetit.36"
+name = "starvale-web"
+version = "2.7.1-starvale.36"
 dependencies = [
  "axum",
  "base64 0.22.1",
  "log",
- "maapetit-account",
- "maapetit-aggregator",
- "maapetit-app",
- "maapetit-assets",
- "maapetit-config",
- "maapetit-core",
- "maapetit-maa",
- "maapetit-notification",
- "maapetit-platform",
- "maapetit-storage",
- "maapetit-telemetry",
- "maapetit-update",
+ "starvale-account",
+ "starvale-aggregator",
+ "starvale-app",
+ "starvale-assets",
+ "starvale-config",
+ "starvale-core",
+ "starvale-maa",
+ "starvale-notification",
+ "starvale-platform",
+ "starvale-storage",
+ "starvale-telemetry",
+ "starvale-update",
  "rand 0.8.5",
  "reqwest 0.12.28",
  "rust-embed",
@@ -3558,7 +3558,7 @@ dependencies = [
 
 [[package]]
 name = "mxu"
-version = "2.7.1-maapetit.36"
+version = "2.7.1-starvale.36"
 dependencies = [
  "base64 0.22.1",
  "chrono",
@@ -3566,22 +3566,22 @@ dependencies = [
  "gdkwayland-sys",
  "gtk",
  "log",
- "maapetit-account",
- "maapetit-aggregator",
- "maapetit-app",
- "maapetit-assets",
- "maapetit-config",
- "maapetit-core",
- "maapetit-game-time",
- "maapetit-island",
- "maapetit-maa",
- "maapetit-notification",
- "maapetit-platform",
- "maapetit-routes",
- "maapetit-storage",
- "maapetit-telemetry",
- "maapetit-update",
- "maapetit-web",
+ "starvale-account",
+ "starvale-aggregator",
+ "starvale-app",
+ "starvale-assets",
+ "starvale-config",
+ "starvale-core",
+ "starvale-game-time",
+ "starvale-island",
+ "starvale-maa",
+ "starvale-notification",
+ "starvale-platform",
+ "starvale-routes",
+ "starvale-storage",
+ "starvale-telemetry",
+ "starvale-update",
+ "starvale-web",
  "qrcode",
  "reqwest 0.12.28",
  "semver",

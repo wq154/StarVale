@@ -18,9 +18,9 @@ jobs:
     # - 54241665: @CsuCook1e (甜饼cook1e)
     # - 151509587: @Kimor4h (Kimorah)
     # - 111715843: @yayoinoyume (YAYOI27)
-    # - 139700833: @architect9331 (repository owner)
+    # - 139700833: @wq154 (repository owner)
     if: >-
-      github.repository_owner == 'architect9331' &&
+      github.repository_owner == 'wq154' &&
       !github.event.issue.pull_request &&
       github.event.comment.user.type != 'Bot' &&
       (
@@ -41,7 +41,7 @@ jobs:
               [54241665, 'CsuCook1e'],
               [151509587, 'Kimor4h'],
               [111715843, 'yayoinoyume'],
-              [139700833, 'architect9331'],
+              [139700833, 'wq154'],
             ]);
 
             const issue = context.payload.issue;

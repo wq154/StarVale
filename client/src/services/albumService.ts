@@ -56,8 +56,8 @@ function albumLocked(): boolean {
   return busy || saving;
 }
 
-const INSTANCE_ID = 'maapetit-album-sync';
-const LAST_SESSION_KEY = 'maapetit-album-session-v1';
+const INSTANCE_ID = 'starvale-album-sync';
+const LAST_SESSION_KEY = 'starvale-album-session-v1';
 
 export type AlbumSyncReport = {
   session?: string;
@@ -543,7 +543,7 @@ export async function startAlbum(): Promise<void> {
       instanceId: INSTANCE_ID,
       taskName: 'album_sync',
       label: i18n.t('album.task'),
-      entry: 'MaaPetit_AlbumScanNext',
+      entry: 'StarVale_AlbumScanNext',
       params: { session, speed, ...options },
       signal,
       allowWeb: true,

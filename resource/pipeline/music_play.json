@@ -1,6 +1,6 @@
 {
-  "MaaPetit_MusicPlay": {
+  "StarVale_MusicPlay": {
     "action": "Custom",
-    "custom_action": "maapetit.music_play"
+    "custom_action": "starvale.music_play"
   }
 }

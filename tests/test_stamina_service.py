@@ -6,15 +6,15 @@ import cv2
 import numpy as np
 import pytest
 
-from maapetit.agent import diagnostics, fishing_vision, ui_overlays
-from maapetit.agent.action import tree_chopping_controls
-from maapetit.agent.daily.runtime import Runtime
-from maapetit.agent.stamina import (
+from starvale.agent import diagnostics, fishing_vision, ui_overlays
+from starvale.agent.action import tree_chopping_controls
+from starvale.agent.daily.runtime import Runtime
+from starvale.agent.stamina import (
     EatFailure, FoodBagBackoff, FoodStatus, FoodVision, StaminaBlocked, StaminaDepleted,
     StaminaReady, StaminaService, StaminaStopped, StaminaTrigger, ToolIdlePolicy,
 )
-from maapetit.agent.stamina import engine
-from maapetit.agent.task_control import task_time
+from starvale.agent.stamina import engine
+from starvale.agent.task_control import task_time
 
 
 class RuntimeStub:
@@ -193,14 +193,14 @@ def test_ultrawide_hud_and_map_use_current_geometry(session):
 @pytest.mark.parametrize("mode", ["coastal", "bazaar", "inland"])
 @pytest.mark.parametrize("empty", [False, True])
 def test_fishing_task_result_and_ledger(session, monkeypatch, mode, empty, tmp_path):
-    from maapetit.agent.action import bazaar_bridge_fishing as bazaar
-    from maapetit.agent.action import coastal_fishing as coastal
-    from maapetit.agent.action import inland_lake_fishing as inland
-    from maapetit.agent import telemetry
-    from maapetit.agent.fishing_stats import FishingSessionTracker
-    from maapetit.agent.game_keys import GameKeys
-    from maapetit.agent.game_view import DisplayProfile
-    from maapetit.agent.network_recovery import NetworkOk
+    from starvale.agent.action import bazaar_bridge_fishing as bazaar
+    from starvale.agent.action import coastal_fishing as coastal
+    from starvale.agent.action import inland_lake_fishing as inland
+    from starvale.agent import telemetry
+    from starvale.agent.fishing_stats import FishingSessionTracker
+    from starvale.agent.game_keys import GameKeys
+    from starvale.agent.game_view import DisplayProfile
+    from starvale.agent.network_recovery import NetworkOk
 
     rt, food, service = session
     food.metrics = service.metrics
@@ -228,7 +228,7 @@ def test_fishing_task_result_and_ledger(session, monkeypatch, mode, empty, tmp_p
         world.sleep = rt.sleep
         world.ocr = rt.ocr
         monkeypatch.setattr(inland, "relative_camera", Mock(return_value=True))
-        monkeypatch.setattr("maapetit.agent.navigation.controller.relative_camera", Mock(return_value=True))
+        monkeypatch.setattr("starvale.agent.navigation.controller.relative_camera", Mock(return_value=True))
         result = inland.run_inland_lake_fishing(
             world, world, {"route_end_mode": "stop", "max_grid_steps": 30, "no_catch_stop_minutes": 0},
             fishing_vision=fish, coastal_vision=cast, food_vision=food, dialogue_detector=dialogue,

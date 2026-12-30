@@ -1,48 +1,48 @@
 [workspace]
 members = [
     ".",
-    "crates/maapetit-app",
-    "crates/maapetit-assets",
-    "crates/maapetit-account",
-    "crates/maapetit-aggregator",
-    "crates/maapetit-config",
-    "crates/maapetit-core",
-    "crates/maapetit-daemon",
-    "crates/maapetit-game-time",
-    "crates/maapetit-island",
-    "crates/maapetit-maa",
-    "crates/maapetit-notification",
+    "crates/starvale-app",
+    "crates/starvale-assets",
+    "crates/starvale-account",
+    "crates/starvale-aggregator",
+    "crates/starvale-config",
+    "crates/starvale-core",
+    "crates/starvale-daemon",
+    "crates/starvale-game-time",
+    "crates/starvale-island",
+    "crates/starvale-maa",
+    "crates/starvale-notification",
     # Leaf adapters for OS facilities and native SDKs. They do not depend on host policy.
     "crates/system/credentials",
     "crates/system/hdr",
     "crates/system/platform",
     "crates/system/storage",
-    "crates/maapetit-routes",
-    "crates/maapetit-telemetry",
-    "crates/maapetit-update",
-    "crates/maapetit-web",
+    "crates/starvale-routes",
+    "crates/starvale-telemetry",
+    "crates/starvale-update",
+    "crates/starvale-web",
 ]
 resolver = "2"
 
 [workspace.dependencies]
-maapetit-app = { path = "crates/maapetit-app" }
-maapetit-assets = { path = "crates/maapetit-assets" }
-maapetit-account = { path = "crates/maapetit-account" }
-maapetit-aggregator = { path = "crates/maapetit-aggregator" }
-maapetit-config = { path = "crates/maapetit-config" }
-maapetit-core = { path = "crates/maapetit-core" }
-maapetit-credentials = { path = "crates/system/credentials" }
-maapetit-hdr = { path = "crates/system/hdr" }
-maapetit-game-time = { path = "crates/maapetit-game-time" }
-maapetit-island = { path = "crates/maapetit-island" }
-maapetit-maa = { path = "crates/maapetit-maa" }
-maapetit-notification = { path = "crates/maapetit-notification" }
-maapetit-platform = { path = "crates/system/platform" }
-maapetit-routes = { path = "crates/maapetit-routes" }
-maapetit-storage = { path = "crates/system/storage" }
-maapetit-telemetry = { path = "crates/maapetit-telemetry" }
-maapetit-update = { path = "crates/maapetit-update" }
-maapetit-web = { path = "crates/maapetit-web" }
+starvale-app = { path = "crates/starvale-app" }
+starvale-assets = { path = "crates/starvale-assets" }
+starvale-account = { path = "crates/starvale-account" }
+starvale-aggregator = { path = "crates/starvale-aggregator" }
+starvale-config = { path = "crates/starvale-config" }
+starvale-core = { path = "crates/starvale-core" }
+starvale-credentials = { path = "crates/system/credentials" }
+starvale-hdr = { path = "crates/system/hdr" }
+starvale-game-time = { path = "crates/starvale-game-time" }
+starvale-island = { path = "crates/starvale-island" }
+starvale-maa = { path = "crates/starvale-maa" }
+starvale-notification = { path = "crates/starvale-notification" }
+starvale-platform = { path = "crates/system/platform" }
+starvale-routes = { path = "crates/starvale-routes" }
+starvale-storage = { path = "crates/system/storage" }
+starvale-telemetry = { path = "crates/starvale-telemetry" }
+starvale-update = { path = "crates/starvale-update" }
+starvale-web = { path = "crates/starvale-web" }
 
 axum = "0.7"
 base64 = "0.22"
@@ -70,13 +70,13 @@ winsafe = "0.0.28"
 zip = "7.2.0"
 
 [workspace.package]
-version = "2.7.1-maapetit.36"
+version = "2.7.1-starvale.36"
 
 [package]
 name = "mxu"
 version.workspace = true
-description = "MaaPetit desktop client for Petit Planet automation, based on MXU"
-authors = ["MaaPetit contributors"]
+description = "StarVale desktop client for Petit Planet automation, based on MXU"
+authors = ["StarVale contributors"]
 edition = "2021"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
@@ -90,7 +90,7 @@ name = "mxu_lib"
 crate-type = ["rlib"]
 
 [features]
-island-replay = ["maapetit-island/island-replay", "maapetit-maa/island-replay"]
+island-replay = ["starvale-island/island-replay", "starvale-maa/island-replay"]
 
 [[example]]
 name = "island_baseline"
@@ -101,29 +101,29 @@ tauri-build = { version = "2", features = ["codegen"] }
 
 [dependencies]
 chrono.workspace = true
-maapetit-assets.workspace = true
-maapetit-app.workspace = true
-maapetit-account.workspace = true
-maapetit-config.workspace = true
-maapetit-game-time.workspace = true
-maapetit-maa.workspace = true
-maapetit-notification.workspace = true
-maapetit-platform.workspace = true
-maapetit-routes.workspace = true
-maapetit-storage.workspace = true
-maapetit-telemetry.workspace = true
-maapetit-update.workspace = true
-maapetit-web.workspace = true
+starvale-assets.workspace = true
+starvale-app.workspace = true
+starvale-account.workspace = true
+starvale-config.workspace = true
+starvale-game-time.workspace = true
+starvale-maa.workspace = true
+starvale-notification.workspace = true
+starvale-platform.workspace = true
+starvale-routes.workspace = true
+starvale-storage.workspace = true
+starvale-telemetry.workspace = true
+starvale-update.workspace = true
+starvale-web.workspace = true
 base64.workspace = true
 qrcode.workspace = true
-maapetit-aggregator.workspace = true
-maapetit-core.workspace = true
+starvale-aggregator.workspace = true
+starvale-core.workspace = true
 # 2.11.4+ requires tauri-runtime-wry with the undecorated resize GDI leak fixed.
 tauri = { version = "2.11.4", features = ["image-png", "image-ico", "tray-icon", "macos-private-api"] }
 tauri-plugin-opener = "2"
 tauri-plugin-fs = "2"
 tauri-plugin-dialog = "2"
-# 禁用默认的 cookies 特性，避免插件初始化时在 %LOCALAPPDATA%\org.maapetit.desktop\.cookies
+# 禁用默认的 cookies 特性，避免插件初始化时在 %LOCALAPPDATA%\org.starvale.desktop\.cookies
 # 执行磁盘读写而在受限环境（如 Win11 26H2 管理员保护/目录权限异常）下触发 os error 5 启动崩溃；
 # 客户端前端仅用该插件请求无状态的更新与远端资源接口，不依赖持久化 Cookie。
 tauri-plugin-http = { version = "2", default-features = false, features = [
@@ -162,7 +162,7 @@ wayland-protocols = { version = "0.32.13", features = ["client", "staging"] }
 wayland-protocols-plasma = { version = "0.3.12", features = ["client"] }
 
 [target.'cfg(windows)'.dependencies]
-maapetit-island.workspace = true
+starvale-island.workspace = true
 windows-version = "0.1.7"
 windows = { workspace = true, features = ["UI_Notifications", "Data_Xml_Dom", "Win32_System_WinRT", "Win32_System_Threading", "Win32_Foundation",
     "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging", "Win32_Graphics_Gdi", "Win32_UI_HiDpi",

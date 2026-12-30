@@ -1,7 +1,7 @@
 //! Record the controller cache for a run without posting extra capture requests.
 //! Only this worker writes to the encoder. Never wait on a child in the task callback.
-use maapetit_maa::MaaState;
-use maapetit_storage::{get_exe_directory, write_atomic};
+use starvale_maa::MaaState;
+use starvale_storage::{get_exe_directory, write_atomic};
 use serde::{Deserialize, Serialize};
 use std::{
     fs,
@@ -439,7 +439,7 @@ fn preview_closed(handle: &AppHandle, id: u64) {
 fn spawn_encoder(app: &Path, language: &str) -> io::Result<Child> {
     super::recording_files::ensure_directory(app)?;
     let python =
-        maapetit_maa::resolve_agent_exec_path("./python/python.exe", &app.to_string_lossy());
+        starvale_maa::resolve_agent_exec_path("./python/python.exe", &app.to_string_lossy());
     let mut command = Command::new(python);
     #[cfg(windows)]
     {
@@ -447,11 +447,11 @@ fn spawn_encoder(app: &Path, language: &str) -> io::Result<Child> {
         command.creation_flags(0x08000000); // CREATE_NO_WINDOW
     }
     command
-        .args(["-m", "maapetit.agent.task_video"])
+        .args(["-m", "starvale.agent.task_video"])
         .current_dir(app)
-        .env("MAAPETIT_ROOT", app)
+        .env("STARVALE_ROOT", app)
         .env("PYTHONUTF8", "1")
-        .env("MAAPETIT_VIDEO_LANGUAGE", language)
+        .env("STARVALE_VIDEO_LANGUAGE", language)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
@@ -479,7 +479,7 @@ fn run_encoder(
     feed: impl FnOnce(std::process::ChildStdin) -> io::Result<bool>,
 ) -> io::Result<bool> {
     #[cfg(windows)]
-    let job = maapetit_maa::child_process_job(&child)
+    let job = starvale_maa::child_process_job(&child)
         .map_err(|err| {
             log::warn!("Could not group the task video encoder and its descendants: {err}");
         })
@@ -568,7 +568,7 @@ fn record(
             continue;
         }
         let config = handle
-            .state::<Arc<maapetit_config::AppConfigState>>()
+            .state::<Arc<starvale_config::AppConfigState>>()
             .snapshot();
         let language = config.value["settings"]["language"]
             .as_str()
@@ -722,7 +722,7 @@ mod tests {
 
     #[test]
     fn shutdown_reaps_stalled_export_after_task_completion() {
-        const STUB: &str = "MAAPETIT_TEST_STALLED_ENCODER";
+        const STUB: &str = "STARVALE_TEST_STALLED_ENCODER";
         const TEST: &str = "shutdown_reaps_stalled_export_after_task_completion";
         if let Ok(mode) = std::env::var(STUB) {
             if mode == "launcher" && cfg!(windows) {

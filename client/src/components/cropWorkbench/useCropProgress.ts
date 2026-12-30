@@ -3,8 +3,8 @@ import { useSaveWorkbenchProgress } from '@/hooks/useSaveWorkbenchProgress';
 import { readKnownProgress } from '@/utils/handbook';
 import { CROP_CATALOG } from '@/utils/cropPlanting';
 
-const CROP_OWNED_KEY = 'maapetit-crop-owned-v1';
-const CROP_META_KEY = 'maapetit-crop-meta-v1';
+const CROP_OWNED_KEY = 'starvale-crop-owned-v1';
+const CROP_META_KEY = 'starvale-crop-meta-v1';
 
 interface StoredCropMeta {
   plantingLevel: number;

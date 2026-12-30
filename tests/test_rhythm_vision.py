@@ -15,14 +15,14 @@ from unittest.mock import patch
 import cv2
 import numpy as np
 
-from maapetit.agent import rhythm_charts as rc
-from maapetit.agent import rhythm_vision as rv
-from maapetit.agent.rhythm_chart_tracker import PlanNote, Rejection, RoundPlan
-from maapetit.agent.game_view import DisplayProfile, require_game_frame
-from maapetit.agent.navigation.models import GameWindowClosed
-from maapetit.agent.rhythm_audio import Note as AudioNote
-from maapetit.agent.rhythm_song_card import SongCard
-from maapetit.agent.task_control import TaskStopped
+from starvale.agent import rhythm_charts as rc
+from starvale.agent import rhythm_vision as rv
+from starvale.agent.rhythm_chart_tracker import PlanNote, Rejection, RoundPlan
+from starvale.agent.game_view import DisplayProfile, require_game_frame
+from starvale.agent.navigation.models import GameWindowClosed
+from starvale.agent.rhythm_audio import Note as AudioNote
+from starvale.agent.rhythm_song_card import SongCard
+from starvale.agent.task_control import TaskStopped
 
 
 def _make_samples(
@@ -2332,8 +2332,8 @@ class TestRhythmSessionVisionChart(unittest.TestCase):
 
 class TestAssistRhythmAudioCleanup(unittest.TestCase):
     def test_the_assist_releases_the_keys_when_stopping_the_audio_fails(self) -> None:
-        from maapetit.agent.daily import exploration as exp_mod
-        from maapetit.agent.game_keys import GameKeys
+        from starvale.agent.daily import exploration as exp_mod
+        from starvale.agent.game_keys import GameKeys
 
         clock = mock.Mock()
         clock.monotonic.return_value = 10.0
@@ -2344,7 +2344,7 @@ class TestAssistRhythmAudioCleanup(unittest.TestCase):
         exp.game_keys = GameKeys()
         exp.frame_viewport = None
         exp._feature_enabled = lambda name, _default: name in (
-            "MaaPetit_Assist_Rhythm", "MaaPetit_Assist_Rhythm_Audio")
+            "StarVale_Assist_Rhythm", "StarVale_Assist_Rhythm_Audio")
         released: list[bool] = []
         exp._foreground_input = lambda: SimpleNamespace(
             capture_requires_foreground=False, window_alive=lambda: True, minimized=lambda: False,

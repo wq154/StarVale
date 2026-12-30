@@ -12,7 +12,7 @@ import { randomUUID } from '@/utils/randomUUID';
 import { fetchBackpack, saveBackpackScan, type BackpackView } from './backpackService';
 import { watchJournal } from './hostClient';
 
-const INSTANCE_ID = 'maapetit-bag-scan';
+const INSTANCE_ID = 'starvale-bag-scan';
 
 interface BagReport {
   status?: 'running' | 'succeeded' | 'failed' | 'stopped';
@@ -151,7 +151,7 @@ export async function startBagScan(): Promise<void> {
       instanceId: INSTANCE_ID,
       taskName: 'bag_scan',
       label: i18n.t('bag.task'),
-      entry: 'MaaPetit_BagScanNext',
+      entry: 'StarVale_BagScanNext',
       params: { session, tabs: sections },
       signal,
       allowWeb: true,

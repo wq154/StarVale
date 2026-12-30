@@ -15,26 +15,26 @@ from unittest.mock import patch
 import cv2
 import numpy as np
 
-from maapetit.agent.action import tree_chopping as tc
-from maapetit.agent.action import tree_chopping_low_angle as low
-from maapetit.agent.action import tree_chopping_pickup as pickup
-from maapetit.agent.action import tree_chopping_side as side
-from maapetit.agent.action.tree_chopping import TreeChoppingAction, run_tree_chopping_loop
-from maapetit.agent.action.tree_chopping_pickup import DropPickup, PickupResult, TreeChoppingPickupAction
-from maapetit.agent.daily.exploration import Exploration, PickupHit
-from maapetit.agent.img_types import OCRHit
-from maapetit.agent.navigation import line_route
-from maapetit.agent.navigation.line_contour import LineContour2DPlan, smooth_white_line_turnaround
-from maapetit.agent.navigation.line_route import END_PROBE_S, LineRouteNavigator
-from maapetit.agent.network_recovery import NetworkReconnectGuard
-from maapetit.agent.tree_chopping.line import LineRouteView
-from maapetit.agent.tree_chopping.low_angle import LOWANGLE_FEET_X, LOWANGLE_FEET_Y, analyze_low_angle_masks
-from maapetit.agent.tree_chopping.viewgen_ai import (
+from starvale.agent.action import tree_chopping as tc
+from starvale.agent.action import tree_chopping_low_angle as low
+from starvale.agent.action import tree_chopping_pickup as pickup
+from starvale.agent.action import tree_chopping_side as side
+from starvale.agent.action.tree_chopping import TreeChoppingAction, run_tree_chopping_loop
+from starvale.agent.action.tree_chopping_pickup import DropPickup, PickupResult, TreeChoppingPickupAction
+from starvale.agent.daily.exploration import Exploration, PickupHit
+from starvale.agent.img_types import OCRHit
+from starvale.agent.navigation import line_route
+from starvale.agent.navigation.line_contour import LineContour2DPlan, smooth_white_line_turnaround
+from starvale.agent.navigation.line_route import END_PROBE_S, LineRouteNavigator
+from starvale.agent.network_recovery import NetworkReconnectGuard
+from starvale.agent.tree_chopping.line import LineRouteView
+from starvale.agent.tree_chopping.low_angle import LOWANGLE_FEET_X, LOWANGLE_FEET_Y, analyze_low_angle_masks
+from starvale.agent.tree_chopping.viewgen_ai import (
     ViewGenSegResult,
     build_low_angle_chop_roi_mask,
     build_low_angle_line_roi_mask,
 )
-from maapetit.agent.tree_chopping.vision import GRID_STEP_X, GRID_STEP_Y, PLAYER_TILE_CENTER_XY, TreeChoppingVision
+from starvale.agent.tree_chopping.vision import GRID_STEP_X, GRID_STEP_Y, PLAYER_TILE_CENTER_XY, TreeChoppingVision
 
 from .test_tree_chopping import _install_swing_recorder, _VirtualTileWorld
 from .test_tree_chopping_line import _patched_camera
@@ -1108,7 +1108,7 @@ class SettingsTests(unittest.TestCase):
         params: dict[str, Any] = {}
 
         def add(override: dict, fill=lambda v: v) -> None:
-            for key, value in override.get("MaaPetit_TreeChopping", {}).get("custom_action_param", {}).items():
+            for key, value in override.get("StarVale_TreeChopping", {}).get("custom_action_param", {}).items():
                 params[key] = fill(value)
 
         def walk(names) -> None:
@@ -1225,7 +1225,7 @@ class TaskTests(unittest.TestCase):
         self.assertEqual((pick["group"], pick["controller"]), (chop["group"], chop["controller"]))
         self.assertNotIn("option", pick)
         node = json.loads((ROOT / "resource" / "pipeline" / "common.json").read_text(encoding="utf-8"))[pick["entry"]]
-        self.assertEqual((node["action"], node["custom_action"]), ("Custom", "maapetit.tree_chopping_pickup"))
+        self.assertEqual((node["action"], node["custom_action"]), ("Custom", "starvale.tree_chopping_pickup"))
         presets = json.loads((ROOT / "tasks" / "Presets.json").read_text(encoding="utf-8"))["preset"]
         preset = next(p for p in presets if p["name"] == "TreeChopping")
         self.assertEqual(

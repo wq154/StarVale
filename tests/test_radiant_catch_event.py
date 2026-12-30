@@ -7,12 +7,12 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
-from maapetit.agent import client_events as ce
-from maapetit.agent import fishing_shared as fs
-from maapetit.agent import fishing_vision as fv
-from maapetit.agent.action import coastal_fishing as cf
-from maapetit.agent.action.coastal_patrol import casting as casting_mod
-from maapetit.agent.network_recovery import NetworkReconnectGuard
+from starvale.agent import client_events as ce
+from starvale.agent import fishing_shared as fs
+from starvale.agent import fishing_vision as fv
+from starvale.agent.action import coastal_fishing as cf
+from starvale.agent.action.coastal_patrol import casting as casting_mod
+from starvale.agent.network_recovery import NetworkReconnectGuard
 from tests._fishing_fakes import FakeDialogueDetector, FakeFishingVision
 
 

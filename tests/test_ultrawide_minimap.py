@@ -8,7 +8,7 @@ import unittest
 import cv2
 import numpy as np
 
-from maapetit.agent.game_view import (
+from starvale.agent.game_view import (
     clamp_hs,
     desquash_frame,
     left_scaled_roi,
@@ -22,17 +22,17 @@ from maapetit.agent.game_view import (
     squash_x,
     unsquash_x,
 )
-from maapetit.agent.action._flat_wasd import should_build_crop_valid_mask
-from maapetit.agent.navigation.map_panorama import IslandPanoramaCache
-from maapetit.agent.navigation.map_player_locator import _build_valid_mask, _map_hud_rect_norm
-from maapetit.agent.navigation.map_return import find_nearest_map_coast_bearing
-from maapetit.agent.navigation.map_session import MAP_PORTRAIT_Y, slot_has_portrait
-from maapetit.agent.navigation.odometry import VisualOdometry2D
-from maapetit.agent.navigation.player_locator import (
+from starvale.agent.action._flat_wasd import should_build_crop_valid_mask
+from starvale.agent.navigation.map_panorama import IslandPanoramaCache
+from starvale.agent.navigation.map_player_locator import _build_valid_mask, _map_hud_rect_norm
+from starvale.agent.navigation.map_return import find_nearest_map_coast_bearing
+from starvale.agent.navigation.map_session import MAP_PORTRAIT_Y, slot_has_portrait
+from starvale.agent.navigation.odometry import VisualOdometry2D
+from starvale.agent.navigation.player_locator import (
     compute_directed_swipes,
     detect_map_player_poses,
 )
-from maapetit.agent.navigation.pose_fusion import (
+from starvale.agent.navigation.pose_fusion import (
     compute_offscreen_follow_swipe,
     _step_grid_swipe,
 )
